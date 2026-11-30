@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs before every commit. Refuses the commit if a file looks like it holds a password or token,
+# a personal email address, or anything from the private folders. See tools/check_public.py.
+exec python3 "$(git rev-parse --show-toplevel)/tools/check_public.py"

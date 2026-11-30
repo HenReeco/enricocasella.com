@@ -121,10 +121,28 @@ To publish a project once its paper is out: move its file from `internal/entries
 `internal/` exists only on this computer, so keep a backup of it. Never put passwords or API
 tokens in any file outside `internal/` and `content/`: the GitHub repository is public.
 
+## Safety check before every commit
+
+The GitHub repository is public, so anything committed can be read by anyone. A check runs
+automatically on every `git commit` and refuses it if a file looks like it holds a password or
+token, contains a personal email address, or comes from a private folder (`content/`, `internal/`).
+It prints the file and line; fix that and commit again. To run it by hand:
+
+    python3 tools/check_public.py --all
+
+The check is switched on for this folder. After cloning the repository on another computer, switch
+it on there with `git config core.hooksPath tools/hooks`, and set the private commit address with
+`git config user.email` (GitHub shows yours under Settings > Emails).
+
+Test changes in the internal preview first (`python3 tools/build.py --internal --serve`), then look
+at the public build (`python3 tools/build.py --serve`) before pushing.
+
 ## Where the site lives
 
 - **Code and content:** https://github.com/HenReeco/enricocasella.com (public). Every `git push`
   rebuilds and publishes the site; the Actions tab there shows each build.
+- **Archive:** `HenReeco/enricocasella.com-archive` is a private copy of the first version,
+  kept out of public view. It can be deleted.
 - **Address:** https://enricocasella.com (`www.enricocasella.com` redirects to it).
 - **Domain:** registered at Name.com, using Name.com's own nameservers. Its DNS records are four `A`
   and four `AAAA` records for the root pointing at GitHub Pages, and a `CNAME` for `www` pointing

@@ -31,3 +31,7 @@ hero_alt: Overhead video of turkeys, each outlined and labelled with an estimate
 ![A turkey standing in a bin on a scale](toms/weighing.webp)
 ![Lines across a hen's body marking its widths](hens/keypoints-outline.webp)
 ![A small drone resting on an open hand](drone/drone-hand.webp)
+![3D scan of a calf in its pen](lidar/calf-pen.mp4)
+![A calf scan turning in 3D](lidar/calf-rotating.mp4)
+![3D scan of turkeys](lidar/poultry-textured.mp4)
+![A calf seen from above in a 3D scan](lidar/calf-top-view.webp)
