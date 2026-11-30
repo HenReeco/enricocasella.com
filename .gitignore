@@ -1,0 +1,14 @@
+# Private source material: working notes, unpublished abstracts, original video.
+# This folder must never be published. Web-sized copies live in assets/media/.
+/content/
+
+# Internal-only entries and media, and the internal preview built from them.
+/internal/
+/_internal_site/
+
+# The built site. GitHub rebuilds it from the entries on every save.
+/_site/
+
+.DS_Store
+__pycache__/
+*.pyc
