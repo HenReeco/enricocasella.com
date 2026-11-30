@@ -22,6 +22,29 @@ def _media(rel, alt, prefix, sizes):
     return picture(rel, alt, prefix, sizes)
 
 
+def _hero(entry, prefix):
+    """The main panel: one clip or picture, or several to click through with dots.
+    Several are written as:   hero: file | what it shows; file | what it shows"""
+    sizes = "(min-width: 84rem) 84rem, 100vw"
+    if "|" not in entry.require("hero"):
+        return _media(entry.require("hero"), entry.require("hero_alt"), prefix, sizes)
+    parts = entry.items("hero")
+    slides, dots = [], []
+    for number, part in enumerate(parts, 1):
+        rel, _, alt = [x.strip() for x in part.partition("|")]
+        if not rel or not alt:
+            raise EntryError("%s: each item in 'hero' should be written as: file | what it shows" % where(entry.path))
+        if is_video(rel):
+            media = video(rel, alt, prefix, 'preload="none" data-inview', loop=False)
+        else:
+            media = picture(rel, alt, prefix, sizes, lazy=False)
+        slides.append('<div class="slide"%s>%s</div>' % ("" if number == 1 else " hidden", media))
+        dots.append('<button type="button" class="dot"%s aria-label="%s"><span><i></i></span></button>' % (
+            ' aria-current="true"' if number == 1 else "", esc("Clip %d of %d: %s" % (number, len(parts), alt))))
+    return ('<div class="slides">%s</div><div class="dots" role="group" aria-label="Choose a clip" hidden>%s</div>'
+            % ("".join(slides), "".join(dots)))
+
+
 def _card(rel, alt, caption, prefix, entry):
     if not caption:
         return False, '<li class="thumb reveal">%s</li>' % _media(rel, alt, prefix, "15rem")
@@ -55,10 +78,12 @@ def _rails(entry, prefix):
             raise EntryError("%s: the row '%s' has no pictures under it." % (where(entry.path), title))
         cards = [_card(rel, alt, caption, prefix, entry) for rel, alt, caption in items]
         grey = " band-grey" if any(big for big, _ in cards) else ""
+        # number_tiles: yes in home.md numbers the small squares and shows them all at once
+        numbered = " rail-numbered" if entry.flag("number_tiles") and not grey else ""
         out.append('<section class="band%s rail-wrap" aria-labelledby="rail-%d">'
                    '<div class="wrap section-head"><h2 id="rail-%d">%s</h2>%s</div>'
-                   '<ul class="rail" role="list" tabindex="0" aria-label="%s">%s</ul></section>' % (
-                       grey, number, number, esc(title), BUTTONS, esc(title),
+                   '<ul class="rail%s" role="list" tabindex="0" aria-label="%s">%s</ul></section>' % (
+                       grey, number, number, esc(title), BUTTONS, numbered, esc(title),
                        "".join(html for _, html in cards)))
     return "\n".join(out)
 
@@ -96,7 +121,7 @@ def body(ctx, prefix):
 </section>""" % (
         esc(site.require("eyebrow")), esc(site.require("headline")), inline(site.require("intro")),
         prefix, prefix,
-        _media(home.require("hero"), home.require("hero_alt"), prefix, "(min-width: 84rem) 84rem, 100vw"),
+        _hero(home, prefix),
         _rails(home, prefix), doors,
         prefix, news_brief(ctx, prefix),
         prefix, listing(selected, site, prefix, slugs, full=False),

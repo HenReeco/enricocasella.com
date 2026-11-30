@@ -52,7 +52,9 @@ research projects work the same way with the template in their own folder.
 
 The home page media is set in `entries/home.md`:
 
-- `hero` is the large panel under the headline (a clip or a picture).
+- `hero` is the large panel under the headline: one clip or picture, or several written as
+  `file | what it shows; file | what it shows`. Several clips play one after another, and dots
+  under the panel show progress and let visitors jump to any clip.
 - Each line starting with `##` begins a row of cards that scrolls sideways.
 - Under it, one line per card:
 
@@ -103,16 +105,17 @@ Then open http://localhost:8000. Only Python 3 is needed.
 
 ## Public site and internal preview
 
-The public site shows published work only. Unpublished projects, preliminary results and concept
-drawings live in `internal/`, which is never uploaded:
+The public site's project pages and results cover published work only. Its home page also shows a
+few chosen clips and pictures from newer work, without results. Unpublished projects, preliminary
+results and concept drawings live in `internal/`, which is never uploaded:
 
 - `internal/entries/` has the same layout as `entries/`. A file there is added to the internal
   preview; a file with the same name as a public one replaces it there.
 - `internal/media/` holds the media for those entries
   (`python3 tools/prepare_media.py FILE FOLDER --internal` saves into it).
 
-      python3 tools/build.py --internal --serve     # internal preview, with a red banner
-      python3 tools/build.py --serve                # exactly what the public sees
+      python3 tools/build.py --internal --serve     # internal preview at http://localhost:8001
+      python3 tools/build.py --serve                # what the public sees, at http://localhost:8000
 
 To publish a project once its paper is out: move its file from `internal/entries/research/` to
 `entries/research/`, move its media from `internal/media/` to `assets/media/`, set

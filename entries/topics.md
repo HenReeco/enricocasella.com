@@ -8,5 +8,5 @@ behavior: Behavior from the air | Reading what every bird in a flock is doing fr
 health: Health and temperature | Spotting illness and heat stress early from sensors and thermal cameras.
 identification: Animal identification | Recognising individual animals from images, without tags.
 tools: Open tools and data | Datasets and software released so other groups can build on the work.
-systems: Sensing and cyber-physical systems | Earlier work on wearables, activity recognition and energy use, from my computer science training.
+systems: Sensing and cyber-physical systems | Earlier work on wearables, activity recognition and energy use, from Enrico Casella's computer science training.
 ---

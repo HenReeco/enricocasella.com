@@ -54,6 +54,44 @@
       });
       main.insertBefore(stop, main.firstChild);
     }
+    // Main panel with several clips: each plays once, then the next starts. The dots show progress
+    // and jump to any clip. Playing and pausing is left to update(), which only plays what is visible.
+    Array.prototype.forEach.call(document.querySelectorAll(".hero-panel .slides"), function (box) {
+      var slides = Array.prototype.slice.call(box.children);
+      var dotsBox = box.parentNode.querySelector(".dots");
+      var dots = Array.prototype.slice.call(dotsBox.querySelectorAll(".dot"));
+      var current = 0;
+      var timer = null;
+      var fill = function (i, share) { dots[i].querySelector("i").style.width = Math.round(share * 100) + "%"; };
+      var show = function (index) {
+        current = (index + slides.length) % slides.length;
+        clearTimeout(timer);
+        slides.forEach(function (slide, i) {
+          var clip = slide.querySelector("video");
+          slide.hidden = i !== current;
+          if (i === current) { dots[i].setAttribute("aria-current", "true"); } else { dots[i].removeAttribute("aria-current"); }
+          fill(i, 0);
+          if (clip) {
+            clip.pause();
+            if (i === current) { try { clip.currentTime = 0; } catch (e) { /* not loaded yet */ } }
+          }
+        });
+        if (!slides[current].querySelector("video") && !halted) {
+          timer = setTimeout(function () { show(current + 1); }, 5000);
+        }
+        update();
+      };
+      slides.forEach(function (slide, i) {
+        var clip = slide.querySelector("video");
+        if (!clip) { return; }
+        clip.addEventListener("timeupdate", function () {
+          if (i === current && clip.duration) { fill(i, clip.currentTime / clip.duration); }
+        });
+        clip.addEventListener("ended", function () { if (i === current) { show(current + 1); } });
+      });
+      dots.forEach(function (dot, i) { dot.addEventListener("click", function () { show(i); }); });
+      dotsBox.hidden = false;
+    });
     if (!calm && reveals.length) {
       reveals.forEach(function (el) { el.addEventListener("transitionend", update); });
       document.documentElement.classList.add("reveal-on");

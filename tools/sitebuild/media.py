@@ -84,16 +84,16 @@ def picture(rel, alt, prefix, sizes="(min-width: 48rem) 50vw, 100vw", lazy=True,
         ' class="%s"' % cls if cls else "")
 
 
-def video(rel, label, prefix, attrs='controls preload="none"'):
+def video(rel, label, prefix, attrs='controls preload="none"', loop=True):
     path = find(rel)
     poster = path.with_suffix(".jpg")
     if not poster.is_file():
         raise EntryError("The video assets/media/%s needs a still picture next to it called %s. "
                          "tools/prepare_media.py makes both." % (rel, poster.name))
     src = "%sassets/media/%s" % (prefix, rel)
-    return ('<video %s muted loop playsinline poster="%s"%s aria-label="%s">'
+    return ('<video %s muted%s playsinline poster="%s"%s aria-label="%s">'
             '<source src="%s" type="video/mp4"></video>') % (
-        attrs, esc(src[:-4] + ".jpg"), _dims(poster), esc(label), esc(src))
+        attrs, " loop" if loop else "", esc(src[:-4] + ".jpg"), _dims(poster), esc(label), esc(src))
 
 
 def is_video(rel):

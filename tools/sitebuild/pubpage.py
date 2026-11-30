@@ -21,7 +21,7 @@ def body(ctx, prefix):
         _select("topic", "Topic", used_topics),
         _select("type", "Type", used_types),
         _select("year", "Year", [(str(y), str(y)) for y in years]),
-        _select("role", "My role", [("lead", "First or senior author"), ("coauthor", "Co-author")]))
+        _select("role", "Authorship", [("lead", "First or senior author"), ("coauthor", "Co-author")]))
     sections = []
     for year in years:
         rows = "".join(item(p, site, prefix, slugs) for p in pubs if p.year == year)
@@ -32,10 +32,10 @@ def body(ctx, prefix):
         scholar = ' Citation counts are on <a href="%s">Google Scholar</a>.' % esc(site.get("scholar"))
     return """<div class="wrap page-head">
 <h1>Publications</h1>
-<p class="lede">Journal articles, conference papers, datasets and abstracts. My name is in bold.%s</p>
+<p class="lede">Journal articles, conference papers, datasets and abstracts. %s is shown in bold.%s</p>
 </div>
 <div class="wrap">
 %s
 <p class="pub-count" role="status" aria-live="polite">%d publications</p>
 %s
-</div>""" % (scholar, form, len(pubs), "\n".join(sections))
+</div>""" % (esc(site.require("name")), scholar, form, len(pubs), "\n".join(sections))

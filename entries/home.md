@@ -1,8 +1,9 @@
 ---
-# The home page media. "hero" is the large panel under the headline.
+# The home page media. "hero" is the large panel under the headline. Several clips, written as
+#   file | what it shows; file | what it shows
+# play one after another, with dots to move between them.
 
-hero: toms/outlines.mp4
-hero_alt: Overhead video of turkeys, each outlined and labelled with an estimated weight in kilograms
+hero: home/detect.mp4 | Drone view of young turkeys, each boxed and labelled with what it is doing; home/foot-vs-drone.mp4 | Side by side: a worker walking through a commercial turkey barn, and a small drone hovering over the flock in the same barn; home/calf-scan.mp4 | Side by side: a 3D scan of a calf in its pen, and the calf isolated from the scan; home/turkey-scan.mp4 | Side by side: a 3D scan of turkeys, and a single bird as a 3D shape; home/weights.mp4 | Overhead view of turkeys, each outlined and labelled with an estimated weight
 ---
 # Each line starting with ## begins a new row that scrolls sideways.
 # Under it, one line per card:
@@ -10,7 +11,7 @@ hero_alt: Overhead video of turkeys, each outlined and labelled with an estimate
 #   ![What it shows](folder/file.mp4 "Label | Headline | light")   the same on white, for drawings
 #   ![What it shows](folder/file.mp4)                         a small square, no text
 # Videos play silently in a loop. The text in [ ] is read out to people who cannot see the picture.
-# Only published work goes here. The fuller internal version is internal/entries/home.md.
+# The cards in the first row cover published work only. The fuller version is internal/entries/home.md.
 
 ## Get to know the work
 
@@ -24,14 +25,14 @@ hero_alt: Overhead video of turkeys, each outlined and labelled with an estimate
 ## More from the lab
 
 ![Depth map of turkey hens seen from above](hens/depth.webp)
-![A small drone flying inside the research room](drone/flight.mp4)
+![3D scan of a cow in a handling chute](lidar/chute.mp4)
 ![One turkey highlighted in green by the model](wall/mask.webp)
 ![Overhead image of turkey hens marked with boxes](hens/boxes.webp)
-![Drone image of young turkeys with behavior labels](drone/labels.webp)
-![A turkey standing in a bin on a scale](toms/weighing.webp)
+![A calf seen from above in a 3D scan](lidar/calf-top-view.webp)
 ![Lines across a hen's body marking its widths](hens/keypoints-outline.webp)
 ![A small drone resting on an open hand](drone/drone-hand.webp)
-![3D scan of a calf in its pen](lidar/calf-pen.mp4)
-![A calf scan turning in 3D](lidar/calf-rotating.mp4)
-![3D scan of turkeys](lidar/poultry-textured.mp4)
-![A calf seen from above in a 3D scan](lidar/calf-top-view.webp)
+![A white turkey walking in a research pen](general/turkey-in-pen.webp)
+![Screen recording of a tool for outlining calves in images](tools/calfnet.mp4)
+![A tissue slide split down the middle: stained on the left, coloured by the model on the right](tools/histology-split.webp)
+![Four overhead camera views of chickens in pens](broilers/four-cameras.webp)
+![Top view of an animal with its measurements](pointcloud/top-view.webp)

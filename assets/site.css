@@ -87,12 +87,19 @@ a:hover { color: var(--accent-dark); }
 
 /* Home */
 .hero { padding-block: clamp(3rem, 9vw, 6rem) 2.5rem; text-align: center; }
-.hero h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); letter-spacing: -.035em; line-height: 1.03; max-width: 14ch; margin-inline: auto; }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); letter-spacing: -.035em; line-height: 1.03; max-width: 24ch; margin-inline: auto; }
 .hero .lede { font-size: clamp(1.15rem, 2.2vw, 1.45rem); margin: 1.5rem auto 0; }
 .hero .actions { justify-content: center; }
 .hero .button { border-radius: 999px; padding-inline: 1.5rem; }
 .hero-panel { max-width: 84rem; margin: 0 auto 3.5rem; padding-inline: clamp(.75rem, 2vw, 1.5rem); }
 .hero-panel video, .hero-panel img { width: 100%; aspect-ratio: 16 / 9; max-height: 78vh; object-fit: cover; background: #000; border-radius: 1.75rem; }
+.dots { display: flex; justify-content: center; align-items: center; gap: .1rem; margin-top: .75rem; }
+.dot { display: grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 .3rem; background: none; border: 0; cursor: pointer; }
+.dot span { display: block; width: .6rem; height: .6rem; overflow: hidden; background: #7c898c; border-radius: 999px; transition: width .3s ease; }
+.dot:hover span { background: var(--ink); }
+.dot[aria-current="true"] span { width: 3.25rem; background: #c3cbce; }
+.dot i { display: block; width: 0; height: 100%; background: var(--ink); border-radius: 999px; transition: width .25s linear; }
+.dot[aria-current="true"] i { min-width: .6rem; }
 .band { padding-block: clamp(3rem, 7vw, 5rem); }
 .band-grey { background: #f5f5f7; }
 .band h2 { font-size: clamp(1.9rem, 4.5vw, 3.2rem); letter-spacing: -.025em; }
@@ -110,6 +117,10 @@ a:hover { color: var(--accent-dark); }
 .feature-light img { object-fit: contain; background: #fff; }
 .thumb { width: clamp(9rem, 42vw, 15rem); }
 .thumb video, .thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #000; border-radius: 1.25rem; }
+.rail-numbered { flex-wrap: wrap; overflow: visible; counter-reset: tile; }
+.rail-numbered > .thumb { position: relative; counter-increment: tile; }
+.rail-numbered > .thumb::after { content: counter(tile); position: absolute; left: .5rem; top: .5rem; min-width: 2rem; padding: .15rem .5rem; font-weight: 700; text-align: center; color: #fff; background: rgba(13, 21, 23, .92); border-radius: 999px; }
+.rail-wrap:has(.rail-numbered) .rail-buttons { display: none; }
 .rail-buttons { display: flex; justify-content: flex-end; gap: .6rem; }
 .rail-buttons button { width: 2.6rem; height: 2.6rem; font-size: 1.5rem; line-height: 1; color: var(--ink); background: #dfe3e6; border: 0; border-radius: 50%; cursor: pointer; }
 .rail-buttons button:hover { background: #cfd5d9; }

@@ -3,7 +3,7 @@
 
     python3 tools/build.py            build the site
     python3 tools/build.py --serve    build, then preview at http://localhost:8000
-    python3 tools/build.py --internal --serve    the internal preview (adds the private internal/ folder)
+    python3 tools/build.py --internal --serve    the internal preview, at http://localhost:8001
 
 Needs only Python 3. GitHub runs this automatically every time a file is saved.
 """
@@ -136,9 +136,10 @@ def main():
         sys.exit("\nCould not build the site. A file is missing: %s\n" % problem.filename)
     if "--serve" in sys.argv:
         handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))
-        print("Preview at http://localhost:8000  (press Ctrl+C to stop)")
+        port = 8001 if INTERNAL else 8000
+        print("Preview at http://localhost:%d  (press Ctrl+C to stop)" % port)
         try:
-            http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler).serve_forever()
+            http.server.ThreadingHTTPServer(("127.0.0.1", port), handler).serve_forever()
         except KeyboardInterrupt:
             print()
 
