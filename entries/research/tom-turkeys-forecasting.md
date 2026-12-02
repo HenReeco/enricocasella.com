@@ -1,6 +1,6 @@
 ---
-title: Forecasting body and carcass weight in tom turkeys
-summary: A ceiling camera estimates each turkey's weight today, predicts it up to three weeks ahead, and predicts chilled carcass weight.
+title: Computer vision forecasting of body and carcass weight in tom turkeys
+summary: Overhead RGB-D imaging is used to estimate current body weight, forecast body weight up to three weeks ahead, and predict chilled carcass weight in individual tom turkeys.
 theme: weight
 status: published
 order: 1
@@ -19,7 +19,7 @@ The model first separates each bird from the rest of the flock, then predicts th
 - **Weight up to three weeks ahead:** MAPE 7.15%.
 - **Chilled carcass weight:** MAPE 7.53%.
 
-A forecast lets a producer plan feed and processing dates before the birds reach target weight.
+Weight forecasts support the planning of feeding programs and processing dates before birds reach market weight.
 
 ![Overhead view with several turkeys highlighted in green](toms/segmentation.webp "Every bird is separated from the flock in the overhead frame.")
 ![A turkey standing in a bin on a scale](toms/weighing.webp "Manual weighing provided the reference weights.")

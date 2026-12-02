@@ -7,5 +7,6 @@ date: 2022-06
 pages: 156-158
 type: conference
 topic: systems
+technology: iot
 doi: 10.1109/smartcomp55677.2022.00037
 ---

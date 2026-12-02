@@ -9,5 +9,8 @@ issue: 9
 pages: 9662-9680
 type: journal
 topic: identification
+animal: cattle
+technology: cameras
+phenotype: identification
 doi: 10.3168/jds.2024-26069
 ---

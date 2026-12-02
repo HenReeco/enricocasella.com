@@ -8,7 +8,10 @@ volume: 109
 issue: 7
 pages: 7536-7546
 type: journal
-topic: tools
+topic: tissue
+animal: cattle
+technology: microscopy
+phenotype: tissue
 doi: 10.3168/jds.2025-28114
 project: mammary-tissue
 media: tools/histology-prediction.webp

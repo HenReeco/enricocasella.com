@@ -1,17 +1,17 @@
 ---
-title: Turkey behavior from a small drone
-summary: A palm-sized drone flies over the flock and a vision model labels what each bird is doing, including birds that have died.
+title: UAV-based behavior classification in tom turkey poults
+summary: A small consumer UAV records the flock from above, and an object detection model classifies eight behaviors of individual poults, including mortality.
 theme: behavior
 status: published
 order: 1
 image: drone/labels.webp
 image_alt: Drone view of young turkeys, each one boxed and coloured by its behavior
 video: drone/behavior.mp4
-video_caption: Drone footage with each bird boxed and labelled by activity.
+video_caption: UAV footage with each bird detected and labelled by behavior.
 result: Eight behaviors recognised with precision 0.90 and recall 0.87.
 result_source: Calderone, Molins, Catania, Boney and Casella, Poultry Science, 2025. 160 tom turkeys, 5 to 32 days old.
 ---
-Commercial poultry houses are large, and checking the birds on foot takes time that staff rarely have. This study tested whether a small drone could do part of that job.
+Routine flock inspection in commercial poultry houses is labor-intensive. This study evaluated whether a small UAV could support part of that task.
 
 A DJI Neo drone filmed 160 Nicholas Select tom turkeys from 5 to 32 days of age. Frames from the videos were labelled by hand and used to train a YOLO model that recognises eight behaviors: feeding, drinking, sitting, standing, perching, huddling, wing flapping, and dead.
 

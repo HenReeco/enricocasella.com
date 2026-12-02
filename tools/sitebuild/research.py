@@ -42,8 +42,8 @@ def badge(project):
 
 
 def card(project, prefix, heading="h3"):
-    e = project.entry
-    result = '<p class="card-result">%s</p>' % inline(e.get("result")) if e.get("result") else ""
+    # The key result is shown on the project's own page, not on the card
+    result = ""
     return ('<article class="card"><div class="card-media">%s</div><div class="card-body">'
             '<p class="card-meta">%s</p><%s class="card-title"><a href="%sresearch/%s/">%s</a></%s>'
             '<p>%s</p>%s</div></article>') % (

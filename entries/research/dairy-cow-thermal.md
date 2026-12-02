@@ -1,6 +1,6 @@
 ---
-title: Dairy cow body temperature from thermal images
-summary: Thermal pictures of the cow, combined with barn conditions and milk records, were tested as a way to estimate core body temperature without an internal sensor.
+title: Core body temperature estimation in dairy cows using thermal imaging and multimodal data
+summary: Thermal images of the rump, environmental conditions and production records were combined in a machine learning model to estimate core body temperature non-invasively.
 theme: health
 status: published
 order: 1
@@ -8,7 +8,7 @@ image: thermal/thermal-a.webp
 image_alt: Thermal camera image of a cow's rump shown in red and yellow
 result_source: Molins, Hughes and Casella, IEEE MetroAgriFor, 2025.
 ---
-Heat stress costs the dairy industry heavily, and farms usually judge it from air temperature and humidity, which says nothing about how an individual cow is coping.
+Heat stress causes substantial economic losses in dairy production. It is usually assessed from environmental indices such as the temperature-humidity index, which do not capture the response of the individual cow.
 
 This study combined thermal images of the rump with barn conditions, lactation status and milk production in a machine learning model, and compared its estimates with temperature loggers carried by the cows.
 

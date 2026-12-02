@@ -6,8 +6,11 @@ year: 2026
 date: 2026-09-11
 type: journal
 topic: behavior; tools
+animal: turkeys
+technology: drones
+phenotype: behavior
 doi: 10.1038/s41597-026-08245-5
-project: open-datasets
+project: open-source
 selected: yes
 media: drone/labels.webp
 media_alt: Drone image of young turkeys with behavior labels

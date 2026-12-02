@@ -9,6 +9,9 @@ issue: 12
 pages: 106103
 type: journal
 topic: behavior
+animal: turkeys
+technology: drones
+phenotype: behavior
 doi: 10.1016/j.psj.2025.106103
 project: turkey-behavior-drone
 selected: yes

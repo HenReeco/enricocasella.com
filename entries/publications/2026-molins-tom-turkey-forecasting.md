@@ -8,6 +8,9 @@ volume: 7
 pages: 1868845
 type: journal
 topic: weight
+animal: turkeys
+technology: depth
+phenotype: body-weight; carcass
 doi: 10.3389/fanim.2026.1868845
 project: tom-turkeys-forecasting
 selected: yes

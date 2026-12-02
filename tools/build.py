@@ -54,16 +54,32 @@ def load_topics():
     return topics
 
 
+def load_categories():
+    """entries/categories.md holds lines of the form   group key: Label
+    Returns {group: {key: label}} for the groups in pubs.GROUPS."""
+    found = {group: {} for group, _ in pubs.GROUPS}
+    entry = one("categories.md")
+    for name, label in entry.fields.items():
+        group, _, key = name.partition(" ")
+        if group not in found or not key.strip() or not label:
+            raise EntryError("entries/categories.md: '%s: %s' should look like   animal turkeys: Turkeys\n"
+                             "  (the group is one of: %s)." % (name, label, ", ".join(found)))
+        found[group][key.strip()] = label
+    return found
+
+
 def load_all():
     site = one("site.md")
     topics = load_topics()
+    categories = load_categories()
     by_order = lambda field: (lambda e: (e.number("order", 50), e.get(field).lower()))  # noqa: E731
     return {
         "site": site,
         "home": one("home.md"),
         "topics": topics,
+        "categories": categories,
         "projects": research.load(many("research"), topics),
-        "pubs": pubs.load(many("publications"), site, topics),
+        "pubs": pubs.load(many("publications"), site, topics, categories),
         "news": sorted(many("news", ("title", "date")),
                        key=lambda e: e.date()[0], reverse=True),
         "people": sorted(many("people", ("name", "role", "group")), key=by_order("name")),

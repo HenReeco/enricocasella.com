@@ -1,5 +1,5 @@
 """The Publications page: every entry, grouped by year, with filters."""
-from .pubs import TYPES, item
+from .pubs import GROUPS, TYPES, item
 from .text import esc
 
 
@@ -10,15 +10,17 @@ def _select(name, label, options):
 
 
 def body(ctx, prefix):
-    pubs, site, topics = ctx["pubs"], ctx["site"], ctx["topics"]
+    pubs, site, categories = ctx["pubs"], ctx["site"], ctx["categories"]
     slugs = {p.slug for p in ctx["projects"]}
     years = sorted({p.year for p in pubs}, reverse=True)
-    used_topics = [(key, title) for key, (title, _) in topics.items()
-                   if any(key in p.topics for p in pubs)]
+    # One filter per group in entries/categories.md, offering only the options some paper uses
+    groups = "".join(_select(group, label, [(key, text) for key, text in categories[group].items()
+                                            if any(key in p.tags[group] for p in pubs)])
+                     for group, label in GROUPS)
     used_types = [(key, label) for key, label in TYPES.items() if any(p.kind == key for p in pubs)]
     form = ('<form class="pub-filter" hidden aria-label="Filter publications">%s%s%s%s'
             '<button type="reset" class="button button-quiet">Clear filters</button></form>') % (
-        _select("topic", "Topic", used_topics),
+        groups,
         _select("type", "Type", used_types),
         _select("year", "Year", [(str(y), str(y)) for y in years]),
         _select("role", "Authorship", [("lead", "First or senior author"), ("coauthor", "Co-author")]))

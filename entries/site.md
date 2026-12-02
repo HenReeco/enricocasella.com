@@ -9,32 +9,29 @@ role: Assistant Professor of Data Science for Animal Systems
 department: Department of Animal Science
 university: Penn State
 lab: Cyber-physical Animal Systems - CAS Lab
-brand_sub: Data science for animal systems, Penn State
+brand_sub: Data Science for Animal Systems, Penn State
 address: Department of Animal Science; The Pennsylvania State University; University Park, PA 16802; USA
 
 # Profiles. Delete a line to hide that link.
 scholar: https://scholar.google.com/citations?user=i4gu7mAAAAAJ
-orcid: https://orcid.org/0000-0002-3286-8598
-github: https://github.com/HenReeco
 linkedin: https://www.linkedin.com/in/enricocasella
-x: https://x.com/EnricoCasella
 directory: https://animalscience.psu.edu/directory/ebc5564
 
 # Home page
-tagline: Data science for animal systems
-description: Enrico Casella is an Assistant Professor at Penn State. His lab builds camera and drone tools that measure the weight, behavior and condition of farm animals without handling them.
+tagline: Data Science for Animal Systems
+description: Enrico Casella is an Assistant Professor at Penn State. His lab develops computer vision and sensing methods for non-invasive phenotyping of livestock and poultry, including body weight, behavior and body temperature.
 eyebrow: Cyber-physical Animal Systems - CAS Lab
-headline: Every animal, measured. None of them handled.
-intro: We use cameras, drones and machine learning to estimate weight and track behavior, one animal at a time.
-door_researchers: Peer-reviewed papers on turkeys and dairy cattle, and two open datasets you can download and benchmark against.
+headline: Computer Vision in Precision Livestock Farming
+intro: Developing real-world commercial technologies for efficient non-invasive animal production.
+door_researchers: Peer-reviewed papers on turkeys and dairy cattle, plus open datasets and code you can download, benchmark against and build on.
 door_students: Projects combine fieldwork in barns with machine learning. See who is in the lab and how to ask about joining.
-door_industry: The tools use hardware a farm can afford: a ceiling camera or a small drone. Talk to us about trials and joint projects.
+door_industry: Our methods rely on low-cost, commercially available sensors such as overhead cameras and small UAVs. We welcome on-farm trials and collaborative projects.
 portrait: people/enrico-casella.webp
 portrait_alt: Portrait of Enrico Casella
 share_image: toms/segmentation.webp
 
 # Research page
-research_intro: Weighing an animal usually means catching it. The lab asks whether a camera or a drone can give the same answer for every animal, every day, without handling, and whether that answer is better than what the farm already has.
+research_intro: We develop non-invasive sensing and computer vision methods for individual-animal phenotyping, including body weight, growth, behavior and body temperature, and validate them against reference measurements collected on research and commercial farms.
 support: the USDA National Institute of Food and Agriculture and the Penn State Institute for Computational and Data Sciences
 
 # Teaching page

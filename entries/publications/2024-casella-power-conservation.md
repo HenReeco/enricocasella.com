@@ -9,5 +9,6 @@ issue: 3
 pages: 1-26
 type: journal
 topic: systems
+technology: iot
 doi: 10.1145/3656348
 ---

@@ -9,5 +9,8 @@ issue: 4
 pages: 747-749
 type: abstract
 topic: weight
+animal: cattle
+technology: depth
+phenotype: body-weight
 doi: 10.1016/j.anscip.2025.08.292
 ---

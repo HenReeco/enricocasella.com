@@ -1,6 +1,6 @@
 ---
-title: Body weight of turkey hens from overhead depth cameras
-summary: A depth camera on the ceiling measures each hen's shape from above and estimates her weight without anyone handling her.
+title: Body weight estimation in turkey hens using overhead RGB-D imaging
+summary: Individual body weight of turkey hens is estimated from keypoint and 3D shape features extracted from an overhead RGB-D camera.
 theme: weight
 status: published
 order: 2
@@ -9,7 +9,7 @@ image_alt: Overhead camera view of turkey hens, each marked with a box by the de
 result: R² of 0.98 for body weight in hens from 1.5 to 12 kg.
 result_source: Palazzetti, Molins and Casella, DCOSS-IoT 2026. 28 individually tracked hens.
 ---
-Farms usually weigh a sample of birds together and work with the average, which hides the differences between individual birds. This study followed a flock of 29 Nicholas Select turkey hens from 39 to 105 days of age. A color and depth camera recorded the pen from above, and every hen was weighed by hand three times a week.
+Flock weight is usually estimated by weighing a sample of birds, which masks variation between individuals. This study followed a flock of 29 Nicholas Select turkey hens from 39 to 105 days of age. A color and depth camera recorded the pen from above, and every hen was weighed by hand three times a week.
 
 The software finds each hen in the frame, measures her from keypoints along the back and from the 3D shape of her body, and passes those measurements to a machine learning model that estimates weight.
 

@@ -45,38 +45,94 @@ def _hero(entry, prefix):
             % ("".join(slides), "".join(dots)))
 
 
-def _card(rel, alt, caption, prefix, entry):
+# What a tile says it does when clicked
+ACTIONS = {"paper": "Read the paper", "publications": "See the publications", "page": "Learn more",
+           "url": "Open", "wip": "Work in progress"}
+WIP = "Work in progress: not yet published."
+
+
+def _target(text, entry, ctx, prefix):
+    """Where a tile goes when clicked, from the part after -> on its line. Returns (kind, address)."""
+    text = text.strip()
+    kind, _, value = text.partition(":")
+    kind, value = kind.strip().lower(), value.strip()
+    problem = "%s: the link '-> %s' is not written correctly. " % (where(entry.path), text)
+    if text.lower() == "wip":
+        return "wip", ""
+    if text.startswith("https://"):
+        return "url", text
+    if kind == "paper":
+        pub = next((p for p in ctx["pubs"] if p.slug == value), None)
+        if not pub:
+            raise EntryError(problem + "There is no entries/publications/%s.md." % value)
+        return "paper", pub.url or "%spublications/#%s" % (prefix, pub.slug)
+    if kind == "publications":
+        query = []
+        for pair in [x.strip() for x in value.split(",") if x.strip()]:
+            group, _, key = [x.strip().lower() for x in pair.partition("=")]
+            if group not in ctx["categories"] or key not in ctx["categories"][group]:
+                raise EntryError(problem + "'%s' should be a group and a key from entries/categories.md, "
+                                 "for example animal=turkeys." % pair)
+            query.append("%s=%s" % (group, key))
+        return "publications", "%spublications/%s" % (prefix, "?" + "&amp;".join(query) if query else "")
+    if kind == "page":
+        return "page", "%s%s/" % (prefix, value.strip("/"))
+    raise EntryError(problem + "Use one of:  -> paper: file-name   -> publications: animal=turkeys   "
+                     "-> page: research/project-name   -> https://...   -> wip")
+
+
+def _wrap(inner, link, label):
+    """Make a tile clickable. A work in progress shows a short note where it was clicked."""
+    if not link:
+        return inner
+    kind, address = link
+    label = label.rstrip(". ")
+    if kind == "wip":
+        return ('<div class="tile tile-wip" role="button" tabindex="0" data-wip="%s" aria-label="%s">%s</div>'
+                % (esc(WIP), esc("%s. %s" % (label, WIP)), inner))
+    return '<a class="tile" href="%s" aria-label="%s">%s</a>' % (
+        address, esc("%s. %s" % (label, ACTIONS[kind])), inner)
+
+
+def _card(rel, alt, caption, prefix, entry, link=None):
+    hint = '<span class="tile-hint" aria-hidden="true">%s</span>' % ACTIONS[link[0]] if link else ""
     if not caption:
-        return False, '<li class="thumb reveal">%s</li>' % _media(rel, alt, prefix, "15rem")
+        inner = _media(rel, alt, prefix, "15rem") + hint
+        return False, '<li class="thumb reveal">%s</li>' % _wrap(inner, link, alt)
     parts = [part.strip() for part in caption.split("|")]
     if len(parts) < 2 or not parts[0] or not parts[1] or (len(parts) > 2 and parts[2].lower() != "light"):
         raise EntryError('%s: the text in quotes should be written as "Label | Headline" '
                          '(or "Label | Headline | light"), but is "%s".' % (where(entry.path), caption))
     light = " feature-light" if len(parts) > 2 else ""
-    return True, ('<li class="feature reveal%s"><div class="feature-text"><p class="feature-label">%s</p>'
-                  "<h3>%s</h3></div>%s</li>") % (light, esc(parts[0]), esc(parts[1]),
-                                                _media(rel, alt, prefix, "27rem"))
+    more = '<p class="feature-more" aria-hidden="true">%s</p>' % ACTIONS[link[0]] if link else ""
+    inner = '<div class="feature-text"><p class="feature-label">%s</p><h3>%s</h3>%s</div>%s' % (
+        esc(parts[0]), esc(parts[1]), more, _media(rel, alt, prefix, "27rem"))
+    return True, '<li class="feature reveal%s">%s</li>' % (
+        light, _wrap(inner, link, "%s: %s" % (parts[0], parts[1])))
 
 
-def _rails(entry, prefix):
+def _rails(entry, ctx, prefix):
     rails = []
     for line in entry.body.splitlines():
         line = line.strip()
         if line.startswith("## "):
             rails.append((line[3:].strip(), []))
         elif line and not line.startswith("#"):
-            m = MEDIA.match(line)
+            # A tile line can end with  -> where it goes  (see entries/home.md)
+            line, arrow, goes = line.partition(" -> ")
+            link = _target(goes, entry, ctx, prefix) if arrow else None
+            m = MEDIA.match(line.strip())
             if not m or not m.group(1).strip():
                 raise EntryError("%s: this line is not written correctly: %s\n  It should look like: "
                                  "![What it shows](folder/file.mp4)" % (where(entry.path), line))
             if not rails:
                 raise EntryError("%s: put a heading line (## Title) before the first picture." % where(entry.path))
-            rails[-1][1].append((m.group(2), m.group(1), m.group(3) or ""))
+            rails[-1][1].append((m.group(2), m.group(1), m.group(3) or "", link))
     out = []
     for number, (title, items) in enumerate(rails, 1):
         if not items:
             raise EntryError("%s: the row '%s' has no pictures under it." % (where(entry.path), title))
-        cards = [_card(rel, alt, caption, prefix, entry) for rel, alt, caption in items]
+        cards = [_card(rel, alt, caption, prefix, entry, link) for rel, alt, caption, link in items]
         grey = " band-grey" if any(big for big, _ in cards) else ""
         # number_tiles: yes in home.md numbers the small squares and shows them all at once
         numbered = " rail-numbered" if entry.flag("number_tiles") and not grey else ""
@@ -122,7 +178,7 @@ def body(ctx, prefix):
         esc(site.require("eyebrow")), esc(site.require("headline")), inline(site.require("intro")),
         prefix, prefix,
         _hero(home, prefix),
-        _rails(home, prefix), doors,
+        _rails(home, ctx, prefix), doors,
         prefix, news_brief(ctx, prefix),
         prefix, listing(selected, site, prefix, slugs, full=False),
         picture(site.require("portrait"), site.require("portrait_alt"), prefix, "16rem", cls="portrait"),

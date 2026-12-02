@@ -103,6 +103,22 @@ The live site updates about a minute after `git push`. Useful extras:
 
 Then open http://localhost:8000. Only Python 3 is needed.
 
+## Clickable home page tiles and publication filters
+
+Each tile in `entries/home.md` (and `internal/entries/home.md`) can end with `->` and where it goes:
+
+    ![What it shows](hens/boxes.webp) -> paper: 2026-molins-turkey-hens-bodyweight
+    ![What it shows](drone/behavior.mp4 "Behavior | Headline") -> publications: technology=drones, phenotype=behavior
+    ![What it shows](tools/calfnet.mp4 "Open science | Headline") -> page: research/open-source
+    ![What it shows](lidar/chute.mp4) -> wip
+
+`paper:` opens the paper, `publications:` opens the publication list with those filters chosen, `page:` opens a
+page on this site, and `wip` shows "Work in progress: not yet published." where the tile was clicked.
+
+The Publications page filters by animal, technology and phenotype. The options are listed in
+`entries/categories.md`; tag each publication with the `animal:`, `technology:` and `phenotype:` lines in its
+file. Any filtered view can be shared as a link, for example `publications/?animal=turkeys&phenotype=behavior`.
+
 ## Public site and internal preview
 
 The public site's project pages and results cover published work only. Its home page also shows a

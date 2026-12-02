@@ -7,5 +7,8 @@ date: 2019-06
 pages: 409-416
 type: conference
 topic: systems
+animal: horses
+technology: wearables
+phenotype: locomotion
 doi: 10.1109/smartcomp.2019.00080
 ---

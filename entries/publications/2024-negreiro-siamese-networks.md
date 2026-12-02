@@ -6,4 +6,7 @@ year: 2024
 pages: 467-474
 type: conference
 topic: identification
+animal: cattle
+technology: cameras
+phenotype: identification
 ---

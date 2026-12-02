@@ -8,5 +8,8 @@ volume: 67
 pages: 101213
 type: journal
 topic: systems
+animal: horses
+technology: wearables
+phenotype: locomotion
 doi: 10.1016/j.pmcj.2020.101213
 ---

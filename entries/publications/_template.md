@@ -11,6 +11,11 @@ year: 2027
 type: journal
 # topic: one or more keys from entries/topics.md, separated by semicolons
 topic: weight
+# animal, technology, phenotype: keys from entries/categories.md, separated by semicolons.
+# They drive the filters on the Publications page. Leave a line empty if it does not apply.
+animal: turkeys
+technology: depth
+phenotype: body-weight
 
 # Optional. Delete the lines you do not need.
 # date: used only to order papers within a year (2027-03-15 or 2027-03)

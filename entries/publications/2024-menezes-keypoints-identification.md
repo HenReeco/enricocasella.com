@@ -9,5 +9,8 @@ issue: Supplement 3
 pages: 310-311
 type: abstract
 topic: identification; weight
+animal: cattle
+technology: cameras
+phenotype: identification; body-weight
 doi: 10.1093/jas/skae234.354
 ---

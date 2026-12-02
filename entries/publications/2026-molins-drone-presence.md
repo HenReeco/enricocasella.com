@@ -9,6 +9,9 @@ issue: 4
 pages: 100754
 type: journal
 topic: behavior
+animal: turkeys
+technology: drones
+phenotype: behavior
 doi: 10.1016/j.japr.2026.100754
 project: turkey-behavior-drone
 media: drone/flight.mp4

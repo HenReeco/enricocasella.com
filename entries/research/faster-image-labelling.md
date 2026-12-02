@@ -1,6 +1,6 @@
 ---
-title: Faster image labelling for livestock
-summary: Outlining animals by hand is the slowest part of building a vision model. This pipeline lets a general-purpose model do the first pass and a person correct it.
+title: Semi-automated segmentation annotation for livestock imagery
+summary: A foundation segmentation model generates candidate masks that an annotator verifies, reducing the manual effort needed to train lightweight segmentation models.
 theme: tools
 status: published
 order: 2
@@ -15,4 +15,4 @@ A general-purpose segmentation model proposes an outline for each animal, a pers
 
 On drone images of calves, the general-purpose model alone found most animals (recall 71.53%) but drew many wrong outlines (precision 15.56%), so the human check is needed. After training on a subset of checked outlines, four small models reached up to 0.98 IoU, close to what full manual labelling gives.
 
-Small models matter on a farm, where the computer is often a low-cost device in the barn.
+Lightweight models are suited to deployment on low-cost edge devices in the barn.

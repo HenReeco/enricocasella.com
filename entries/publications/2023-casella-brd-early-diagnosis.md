@@ -7,5 +7,8 @@ volume: 11
 pages: 71164-71179
 type: journal
 topic: health
+animal: cattle
+technology: wearables
+phenotype: health
 doi: 10.1109/access.2023.3291348
 ---

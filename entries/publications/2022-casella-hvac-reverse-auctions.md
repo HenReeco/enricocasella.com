@@ -7,5 +7,6 @@ date: 2022-03-21
 pages: 89-100
 type: conference
 topic: systems
+technology: iot
 doi: 10.1109/percom53586.2022.9762402
 ---

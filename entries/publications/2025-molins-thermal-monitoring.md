@@ -7,6 +7,9 @@ date: 2025-10-28
 pages: 455-460
 type: conference
 topic: health
+animal: cattle
+technology: thermal
+phenotype: temperature
 doi: 10.1109/metroagrifor66923.2025.11512516
 project: dairy-cow-thermal
 media: thermal/thermal-a.webp

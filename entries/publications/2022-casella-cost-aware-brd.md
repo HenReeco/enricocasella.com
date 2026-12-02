@@ -7,5 +7,8 @@ date: 2022-05
 pages: 109-116
 type: conference
 topic: health
+animal: cattle
+technology: wearables
+phenotype: health
 doi: 10.1109/dcoss54816.2022.00031
 ---

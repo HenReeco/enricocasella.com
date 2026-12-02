@@ -6,4 +6,7 @@ year: 2022
 pages: 808-814
 type: conference
 topic: health
+animal: cattle
+technology: wearables
+phenotype: health
 ---

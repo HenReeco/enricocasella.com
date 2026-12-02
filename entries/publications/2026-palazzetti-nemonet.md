@@ -5,5 +5,8 @@ venue: SSRN
 year: 2026
 type: preprint
 topic: tools
+animal: fish
+technology: cameras
+phenotype: behavior
 doi: 10.2139/ssrn.7304014
 ---

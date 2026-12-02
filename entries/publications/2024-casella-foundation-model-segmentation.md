@@ -9,5 +9,7 @@ issue: Supplement 3
 pages: 207-208
 type: abstract
 topic: tools
+animal: cattle
+technology: depth
 doi: 10.1093/jas/skae234.243
 ---

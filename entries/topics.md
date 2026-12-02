@@ -3,10 +3,11 @@
 # Each line is:   key: Title | One-sentence description
 # Use the key in the "theme" field of a research entry and the "topic" field of a publication.
 
-weight: Weight without handling | Estimating how much an animal weighs from a camera, so nobody has to catch it and put it on a scale.
-behavior: Behavior from the air | Reading what every bird in a flock is doing from a small drone flying overhead.
-health: Health and temperature | Spotting illness and heat stress early from sensors and thermal cameras.
-identification: Animal identification | Recognising individual animals from images, without tags.
-tools: Open tools and data | Datasets and software released so other groups can build on the work.
-systems: Sensing and cyber-physical systems | Earlier work on wearables, activity recognition and energy use, from Enrico Casella's computer science training.
+weight: Bodyweight estimation and growth monitoring | Image-based estimation of body weight, growth trajectories and carcass traits in individual animals, without handling or manual weighing.
+behavior: Automated behavior recognition from aerial imagery | Detection and classification of individual animal behavior in group-housed poultry from unmanned aerial vehicle (UAV) video.
+health: Thermal imaging and health monitoring | Non-invasive estimation of core body temperature and early detection of disease from thermal imaging and on-farm sensors.
+identification: Individual animal identification | Biometric recognition of individual animals from images, without ear tags or other markers.
+tissue: Histological image analysis | Automated segmentation and quantification of tissue components in microscope slide images.
+tools: Open source datasets and software | Annotated datasets and annotation pipelines released so other groups can train, benchmark and build on our models.
+systems: Cyber-physical systems and wearable sensing | Earlier work on wearable sensors, human and animal activity recognition, and energy use in buildings, from Enrico Casella's computer science training.
 ---

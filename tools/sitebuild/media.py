@@ -3,6 +3,7 @@
 Every file is looked up under assets/media/. Widths and heights are read from the
 files so the page does not jump while pictures load.
 """
+import hashlib
 import struct
 from pathlib import Path
 
@@ -57,6 +58,18 @@ def size(path):
     return None
 
 
+_STAMPS = {}
+
+
+def stamp(path):
+    """A short fingerprint of a file's contents, added to its address as ?v=... so that a browser
+    fetches the new file whenever a picture or clip is replaced, instead of showing its saved copy."""
+    path = Path(path)
+    if path not in _STAMPS:
+        _STAMPS[path] = hashlib.sha1(path.read_bytes()).hexdigest()[:8]
+    return "?v=" + _STAMPS[path]
+
+
 def find(rel):
     path = next((root / rel for root in ROOTS if (root / rel).is_file()), MEDIA / rel)
     if not path.is_file():
@@ -72,13 +85,14 @@ def _dims(path):
 
 def picture(rel, alt, prefix, sizes="(min-width: 48rem) 50vw, 100vw", lazy=True, cls=""):
     path = find(rel)
-    src = "%sassets/media/%s" % (prefix, rel)
+    base = "%sassets/media/%s" % (prefix, rel)
+    src = base + stamp(path)
     srcset = ""
     small = path.with_name(path.stem + "-800" + path.suffix)
     wh = size(path)
     if small.is_file() and wh:
         srcset = ' srcset="%s 800w, %s %dw" sizes="%s"' % (
-            src.replace(path.name, small.name), src, wh[0], esc(sizes))
+            base.replace(path.name, small.name) + stamp(small), src, wh[0], esc(sizes))
     return '<img src="%s"%s%s alt="%s"%s%s decoding="async">' % (
         esc(src), srcset, _dims(path), esc(alt), ' loading="lazy"' if lazy else "",
         ' class="%s"' % cls if cls else "")
@@ -93,7 +107,8 @@ def video(rel, label, prefix, attrs='controls preload="none"', loop=True):
     src = "%sassets/media/%s" % (prefix, rel)
     return ('<video %s muted%s playsinline poster="%s"%s aria-label="%s">'
             '<source src="%s" type="video/mp4"></video>') % (
-        attrs, " loop" if loop else "", esc(src[:-4] + ".jpg"), _dims(poster), esc(label), esc(src))
+        attrs, " loop" if loop else "", esc(src[:-4] + ".jpg" + stamp(poster)), _dims(poster), esc(label),
+        esc(src + stamp(path)))
 
 
 def is_video(rel):

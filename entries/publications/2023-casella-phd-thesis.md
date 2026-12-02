@@ -5,5 +5,6 @@ venue: University of Kentucky
 year: 2023
 type: thesis
 topic: systems
+technology: wearables; iot
 note: PhD dissertation
 ---

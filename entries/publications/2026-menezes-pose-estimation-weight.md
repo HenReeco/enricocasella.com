@@ -7,5 +7,8 @@ volume: 104
 pages: skag051
 type: journal
 topic: weight
+animal: cattle
+technology: cameras
+phenotype: body-weight; carcass
 doi: 10.1093/jas/skag051
 ---

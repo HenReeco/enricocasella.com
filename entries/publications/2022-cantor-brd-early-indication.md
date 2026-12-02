@@ -8,5 +8,8 @@ volume: 3
 pages: 852359
 type: journal
 topic: health
+animal: cattle
+technology: wearables
+phenotype: health; behavior
 doi: 10.3389/fanim.2022.852359
 ---

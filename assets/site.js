@@ -125,20 +125,24 @@
     sync();
   });
 
-  // Publication filters
+  // Publication filters. The address can choose them in advance, for example
+  // publications/?animal=turkeys&phenotype=behavior, and changing a filter updates the address.
   var form = document.querySelector(".pub-filter");
   if (form) {
     var count = document.querySelector(".pub-count");
     var items = Array.prototype.slice.call(document.querySelectorAll(".pub"));
     var years = Array.prototype.slice.call(document.querySelectorAll(".pub-year"));
+    var selects = Array.prototype.slice.call(form.querySelectorAll("select"));
+    var lists = ["animal", "technology", "phenotype"];
     var apply = function () {
-      var f = { topic: form.topic.value, type: form.type.value, year: form.year.value, role: form.role.value };
       var shown = 0;
       items.forEach(function (li) {
-        var ok = (!f.topic || li.dataset.topic.split(" ").indexOf(f.topic) !== -1) &&
-          (!f.type || li.dataset.type === f.type) &&
-          (!f.year || li.dataset.year === f.year) &&
-          (!f.role || li.dataset.role === f.role);
+        var ok = selects.every(function (select) {
+          var want = select.value;
+          if (!want) { return true; }
+          var have = li.dataset[select.name] || "";
+          return lists.indexOf(select.name) !== -1 ? have.split(" ").indexOf(want) !== -1 : have === want;
+        });
         li.hidden = !ok;
         if (ok) { shown += 1; }
       });
@@ -148,9 +152,65 @@
       count.textContent = shown === items.length ? shown + " publications"
         : "Showing " + shown + " of " + items.length + " publications";
     };
+    var remember = function () {
+      if (!window.history || !window.URLSearchParams) { return; }
+      var query = new URLSearchParams();
+      selects.forEach(function (select) { if (select.value) { query.set(select.name, select.value); } });
+      var text = query.toString();
+      window.history.replaceState(null, "", window.location.pathname + (text ? "?" + text : ""));
+    };
+    if (window.URLSearchParams) {
+      var asked = new URLSearchParams(window.location.search);
+      selects.forEach(function (select) {
+        var value = asked.get(select.name);
+        if (value && select.querySelector('option[value="' + value.replace(/[^a-z0-9-]/gi, "") + '"]')) {
+          select.value = value;
+        }
+      });
+    }
     form.hidden = false;
-    form.addEventListener("change", apply);
-    form.addEventListener("reset", function () { setTimeout(apply, 0); });
+    form.addEventListener("change", function () { apply(); remember(); });
+    form.addEventListener("reset", function () { setTimeout(function () { apply(); remember(); }, 0); });
+    apply();
+  }
+
+  // Home page tiles for unpublished work: a short note appears where the tile was clicked.
+  var wips = document.querySelectorAll("[data-wip]");
+  if (wips.length) {
+    var note = document.createElement("p");
+    var noteTimer = null;
+    note.className = "wip-note";
+    note.setAttribute("role", "status");
+    note.hidden = true;
+    document.body.appendChild(note);
+    var hideNote = function () { note.hidden = true; clearTimeout(noteTimer); };
+    var showNote = function (tile, x, y) {
+      var box = tile.getBoundingClientRect();
+      if (!x && !y) { x = box.left + box.width / 2; y = box.top + box.height / 2; }
+      note.textContent = tile.dataset.wip;
+      note.hidden = false;
+      var left = Math.max(8, Math.min(x - note.offsetWidth / 2, window.innerWidth - note.offsetWidth - 8));
+      var top = y - note.offsetHeight - 12;
+      if (top < 8) { top = y + 16; }
+      note.style.left = left + window.scrollX + "px";
+      note.style.top = top + window.scrollY + "px";
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(hideNote, 2500);
+    };
+    Array.prototype.forEach.call(wips, function (tile) {
+      tile.addEventListener("click", function (event) {
+        event.stopPropagation();
+        showNote(tile, event.clientX, event.clientY);
+      });
+      tile.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); showNote(tile, 0, 0); }
+      });
+    });
+    document.addEventListener("click", hideNote);
+    document.addEventListener("keydown", function (event) { if (event.key === "Escape") { hideNote(); } });
+    Array.prototype.forEach.call(document.querySelectorAll(".rail"), function (rail) {
+      rail.addEventListener("scroll", hideNote, { passive: true });
+    });
   }
 
   // Click a picture to see it larger

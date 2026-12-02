@@ -8,6 +8,9 @@ volume: 13
 pages: 101786
 type: journal
 topic: weight
+animal: turkeys
+technology: depth
+phenotype: body-weight
 doi: 10.1016/j.atech.2026.101786
 project: turkey-hens-weight
 selected: yes

@@ -8,5 +8,6 @@ issue: 4
 pages: 451-464
 type: journal
 topic: systems
+technology: wearables
 doi: 10.1007/s00779-019-01319-9
 ---

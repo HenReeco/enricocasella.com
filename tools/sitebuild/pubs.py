@@ -10,11 +10,13 @@ TYPES = {"journal": "Journal article", "conference": "Conference paper",
          "dataset": "Dataset", "thesis": "Thesis"}
 BIBTEX_KIND = {"journal": "article", "conference": "inproceedings", "abstract": "inproceedings",
                "preprint": "misc", "dataset": "misc", "thesis": "phdthesis"}
+# The three filters on the Publications page; their options are listed in entries/categories.md
+GROUPS = [("animal", "Animal"), ("technology", "Technology"), ("phenotype", "Phenotype")]
 BIBTEX_VENUE = {"article": "journal", "inproceedings": "booktitle", "phdthesis": "school"}
 
 
 class Pub:
-    def __init__(self, entry, site, topics):
+    def __init__(self, entry, site, topics, categories):
         self.entry = e = entry
         self.slug = e.slug
         self.title = e.require("title")
@@ -34,6 +36,14 @@ class Pub:
             if topic not in topics:
                 raise EntryError("%s: the topic '%s' is not listed in entries/topics.md (%s)."
                                  % (where(e.path), topic, ", ".join(topics)))
+        self.tags = {}
+        for group, _ in GROUPS:
+            keys = [k.lower() for k in e.items(group)]
+            for key in keys:
+                if key not in categories[group]:
+                    raise EntryError("%s: the %s '%s' is not listed in entries/categories.md (%s)."
+                                     % (where(e.path), group, key, ", ".join(categories[group])))
+            self.tags[group] = keys
         me = site.require("name").lower()
         mine = [a.lower() == me for a in self.authors]
         self.has_me = any(mine)
@@ -81,8 +91,8 @@ class Pub:
         return "@%s{%s%d%s,\n%s\n}" % (kind, surname, self.year, word, ",\n".join(lines))
 
 
-def load(entries, site, topics):
-    pubs = [Pub(e, site, topics) for e in entries]
+def load(entries, site, topics, categories):
+    pubs = [Pub(e, site, topics, categories) for e in entries]
     pubs.sort(key=lambda p: p.title.lower())
     pubs.sort(key=lambda p: (p.year, p.date), reverse=True)
     return pubs
@@ -117,11 +127,12 @@ def item(pub, site, prefix, project_slugs, full=True):
         else:
             thumb = picture(rel, alt, prefix, "10rem")
         thumb = '<div class="pub-thumb">%s</div>' % thumb
-    return ('<li class="pub%s" id="%s" data-year="%d" data-topic="%s" data-type="%s" data-role="%s">'
+    tags = "".join(' data-%s="%s"' % (group, esc(" ".join(pub.tags[group]))) for group, _ in GROUPS)
+    return ('<li class="pub%s" id="%s" data-year="%d" data-topic="%s" data-type="%s" data-role="%s"%s>'
             '%s<div class="pub-text"><p class="pub-title">%s</p><p class="pub-authors">%s</p>'
             '<p class="pub-venue">%s <span class="tag">%s</span>%s</p>%s</div></li>') % (
         " pub-media" if thumb else "", esc(pub.slug), pub.year, esc(" ".join(pub.topics)), pub.kind,
-        pub.role, thumb, title, pub.authors_html(site), pub.venue_html(), TYPES[pub.kind], note, extra)
+        pub.role, tags, thumb, title, pub.authors_html(site), pub.venue_html(), TYPES[pub.kind], note, extra)
 
 
 def listing(pubs, site, prefix, project_slugs, full=True):
